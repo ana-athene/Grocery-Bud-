@@ -1,0 +1,266 @@
+@import 'config';
+
+/* Browser reset */
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	vertical-align: baseline;
+}
+
+body {
+	line-height: 1;
+}
+
+ol, ul {
+	list-style: none;
+}
+
+blockquote, q {
+	quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+/* Utilitary styles, mixins */
+
+@function rem($px, $base: 16px) {
+    @return ($px / $base) * 1rem;
+}
+
+@font-face {
+    font-family: "ZT Talk";
+    src: url(../font/ZTTalk-Regular.woff);
+    font-weight: 400;  
+}
+
+@font-face {
+    font-family: "ZT Talk";
+    src: url(../font/ZTTalk-Medium.woff);
+    font-weight: 500;
+
+    
+}
+@font-face {
+    font-family: "ZT Talk";
+    src: url(../font/ZTTalk-SemiBold.woff);
+    font-weight: 600;
+}
+@font-face {
+    font-family: "ZT Talk";
+    src: url(../font/ZTTalk-Bold.woff);
+    font-weight: 800;
+}
+
+/* Globals */
+body {
+    font-family: $font-main;
+    background-color: $color-white;
+    color: $color-primary;
+    line-height: 1.5;
+    font-size: 0.875rem;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: $font-main, sans-serif;
+    letter-spacing: $spacing-base;
+    text-transform: capitalize;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+h1 {
+    font-size: 4rem;
+}
+h2 {
+    font-size: 3rem;
+}
+h3 {
+    font-size: 2rem;
+}
+h4 {
+    font-size: 1.25rem;
+}
+p {
+    margin-bottom: 1.25rem;
+    color: $color-primary;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+.section-center {
+    margin: 0 auto;
+    padding: 2rem;
+    max-width: $width-fixed;
+    margin-top: 8rem;
+    background-color: $color-white;
+    border-radius: $radius-base;
+    box-shadow: $shadow-light;
+    transition: $transition-default;
+    border: 2px solid $color-tertiary;
+    &:hover {
+        box-shadow: $shadow-dark;
+    }
+}
+.alert {
+    margin-bottom: 1rem;
+    display: grid;
+    align-items: center;
+    text-align: center;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    text-transform: capitalize;
+}
+.alert-danger {
+    color: $alert-danger;
+    background: $alert-danger-background;
+}
+.alert-success {
+    color: $alert-success;
+    background: $alert-success-background;
+}
+
+.grocery-form {
+    h3 {
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    .form-control {
+         display: flex;
+        justify-content: center;
+        #grocery {
+            padding: 0.25rem;
+            padding-left: 1rem;
+            background: $color-tertiary;
+            border-top-left-radius: $radius-base;
+            border-bottom-left-radius: $radius-base;
+            border-color: transparent;
+            font-size: .8rem;
+            flex: 1 0 auto;
+            color: $color-primary;
+            &::placeholder {
+                font-family: Raleway, sans-serif;
+                color: rgb(94, 100, 100);
+            }
+        }
+        .submit-btn {
+            background: $color-secondary;
+            border-color: transparent;
+            align-items: center;
+            padding: 0.5rem;
+            letter-spacing: 2px;
+            border-top-right-radius: $radius-base;
+            border-bottom-right-radius: $radius-base;
+            cursor: pointer;
+            transition: $transition-default;
+            font-size: 1rem;
+            &:hover {
+                color: $color-white;
+                background: $color-primary;
+            }
+        }
+    }
+}
+
+
+.grocery-container {
+    margin-top: 1rem;
+    transition: $transition-default;
+    visibility: hidden;
+    .grocery-item {
+        font-family: $font-main;
+        text-transform: capitalize;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        transition: $transition-default;
+        padding: 0.5rem 1rem;
+        border-radius: $radius-base;
+        font-size: 1.15rem;
+        &:hover {
+            color: $color-primary;
+            background-color: $color-tertiary;
+        }
+        &:hover .title {
+            color: $color-primary-hover;
+        }
+        .title {
+            margin-bottom: 0;
+            letter-spacing: 2px;
+            transition: $transition-default;
+        }
+        .edit-btn,
+        .delete-btn {
+            background: transparent;
+            border-color: transparent;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin: 0 0.15rem;
+            transition: $transition-default;
+        }
+        .edit-btn {
+            color: $alert-success;
+        }
+        .delete-btn {
+            color: $alert-danger;
+        }
+    }
+}
+.show-container {
+    visibility: visible;
+}
+.clear-btn {
+    text-transform: capitalize;
+    display: grid;
+    align-items: center;
+    background: transparent;
+    border-color: transparent;
+    color: $alert-danger;
+    margin: 0 auto;
+    font-size: 1rem;
+    letter-spacing: $spacing-base;
+    cursor: pointer;
+    transition: $transition-default;
+    margin-top: 1.25rem;
+}

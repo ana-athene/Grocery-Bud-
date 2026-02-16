@@ -1,0 +1,35 @@
+{
+  "color": {
+    "primary": "#111d4a",
+    "primary-hover": "#1C3787",
+    "secondary": "#D4EDED",
+    "tertiary": "#F0F3F5",
+    "white": "#fff"
+  },
+  "alert": {
+    "danger": "#721c24",
+    "danger-background": "#f8d7da",
+    "success": "#155724",
+    "success-background": "#d4edda"
+  },
+  "font": {
+    "main": "ZT Talk"
+  },
+  "transition": {
+    "default": "all 0.3s linear"
+  },
+  "spacing": {
+    "base": "0.25rem"
+  },
+  "radius": {
+    "base": "0.5rem"
+  },
+  "shadow": {
+    "light": "0 5px 15px rgba(0, 0, 0, 0.1)",
+    "dark": "0 5px 15px rgba(0, 0, 0, 0.2)"
+  },
+  "width": {
+    "max": "1200px",
+    "fixed": "620px"
+  }
+}

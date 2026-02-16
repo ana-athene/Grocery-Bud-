@@ -1,0 +1,265 @@
+/* Browser reset */
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: baseline;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Utilitary styles, mixins */
+@font-face {
+  font-family: "ZT Talk";
+  src: url(../font/ZTTalk-Regular.woff);
+  font-weight: 400;
+}
+@font-face {
+  font-family: "ZT Talk";
+  src: url(../font/ZTTalk-Medium.woff);
+  font-weight: 500;
+}
+@font-face {
+  font-family: "ZT Talk";
+  src: url(../font/ZTTalk-SemiBold.woff);
+  font-weight: 600;
+}
+@font-face {
+  font-family: "ZT Talk";
+  src: url(../font/ZTTalk-Bold.woff);
+  font-weight: 800;
+}
+/* Globals */
+body {
+  font-family: "ZT Talk";
+  background-color: #fff;
+  color: #111d4a;
+  line-height: 1.5;
+  font-size: 0.875rem;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "ZT Talk", sans-serif;
+  letter-spacing: 0.25rem;
+  text-transform: capitalize;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 4rem;
+}
+
+h2 {
+  font-size: 3rem;
+}
+
+h3 {
+  font-size: 2rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin-bottom: 1.25rem;
+  color: #111d4a;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+.section-center {
+  margin: 0 auto;
+  padding: 2rem;
+  max-width: 620px;
+  margin-top: 8rem;
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s linear;
+  border: 2px solid #F0F3F5;
+}
+.section-center:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.alert {
+  margin-bottom: 1rem;
+  display: grid;
+  align-items: center;
+  text-align: center;
+  font-size: 1rem;
+  border-radius: 0.25rem;
+  text-transform: capitalize;
+}
+
+.alert-danger {
+  color: #721c24;
+  background: #f8d7da;
+}
+
+.alert-success {
+  color: #155724;
+  background: #d4edda;
+}
+
+.grocery-form h3 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+.grocery-form .form-control {
+  display: flex;
+  justify-content: center;
+}
+.grocery-form .form-control #grocery {
+  padding: 0.25rem;
+  padding-left: 1rem;
+  background: #F0F3F5;
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+  border-color: transparent;
+  font-size: 0.8rem;
+  flex: 1 0 auto;
+  color: #111d4a;
+}
+.grocery-form .form-control #grocery::-moz-placeholder {
+  font-family: Raleway, sans-serif;
+  color: rgb(94, 100, 100);
+}
+.grocery-form .form-control #grocery::placeholder {
+  font-family: Raleway, sans-serif;
+  color: rgb(94, 100, 100);
+}
+.grocery-form .form-control .submit-btn {
+  background: #D4EDED;
+  border-color: transparent;
+  align-items: center;
+  padding: 0.5rem;
+  letter-spacing: 2px;
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s linear;
+  font-size: 1rem;
+}
+.grocery-form .form-control .submit-btn:hover {
+  color: #fff;
+  background: #111d4a;
+}
+
+.grocery-container {
+  margin-top: 1rem;
+  transition: all 0.3s linear;
+  visibility: hidden;
+}
+.grocery-container .grocery-item {
+  font-family: "ZT Talk";
+  text-transform: capitalize;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s linear;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 1.15rem;
+}
+.grocery-container .grocery-item:hover {
+  color: #111d4a;
+  background-color: #F0F3F5;
+}
+.grocery-container .grocery-item:hover .title {
+  color: #1C3787;
+}
+.grocery-container .grocery-item .title {
+  margin-bottom: 0;
+  letter-spacing: 2px;
+  transition: all 0.3s linear;
+}
+.grocery-container .grocery-item .edit-btn,
+.grocery-container .grocery-item .delete-btn {
+  background: transparent;
+  border-color: transparent;
+  cursor: pointer;
+  font-size: 0.7rem;
+  margin: 0 0.15rem;
+  transition: all 0.3s linear;
+}
+.grocery-container .grocery-item .edit-btn {
+  color: #155724;
+}
+.grocery-container .grocery-item .delete-btn {
+  color: #721c24;
+}
+
+.show-container {
+  visibility: visible;
+}
+
+.clear-btn {
+  text-transform: capitalize;
+  display: grid;
+  align-items: center;
+  background: transparent;
+  border-color: transparent;
+  color: #721c24;
+  margin: 0 auto;
+  font-size: 1rem;
+  letter-spacing: 0.25rem;
+  cursor: pointer;
+  transition: all 0.3s linear;
+  margin-top: 1.25rem;
+}/*# sourceMappingURL=style.css.map */
